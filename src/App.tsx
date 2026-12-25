@@ -709,7 +709,8 @@ export function App() {
             Mumbai • {CLINIC_INFO.tagline}
           </div>
           <div>
-            Coordinates: {CLINIC_INFO.coordinates.lat}, {CLINIC_INFO.coordinates.lng} • {CLINIC_INFO.mobile}
+            Coordinates: {CLINIC_INFO.coordinates.lat}, {CLINIC_INFO.coordinates.lng} • {CLINIC_INFO.mobile} •{' '}
+            <span style={{ opacity: 0.72 }}>3D Jaw Anatomy: BodyParts3D / OrganUI (CC BY-SA 2.1 JP)</span>
           </div>
         </div>
       </footer>

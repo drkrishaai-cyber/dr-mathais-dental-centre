@@ -12,6 +12,7 @@ export const TiltDoctorCard: React.FC<TiltDoctorCardProps> = ({ doctor, onBookDo
   const [imgSrc, setImgSrc] = useState(doctor.image);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
