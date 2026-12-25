@@ -109,23 +109,26 @@ button {
   mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
 }
 
-/* Glass Navbar */
-.navbar {
+/* Glass Navbar Shell + Mobile Drawer */
+.navbar-shell {
   position: sticky;
-  top: max(12px, env(safe-area-inset-top));
+  top: max(10px, env(safe-area-inset-top));
   z-index: 50;
-  width: min(1240px, calc(100vw - 24px));
-  margin: max(12px, env(safe-area-inset-top)) auto 0;
-  padding: 10px 16px;
+  width: min(1240px, calc(100vw - 20px));
+  margin: max(10px, env(safe-area-inset-top)) auto 0;
+}
+
+.navbar {
+  padding: 10px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(8, 13, 25, 0.82);
+  background: rgba(8, 13, 25, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
@@ -133,13 +136,20 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
+}
+
+.brand-text-wrap {
+  min-width: 0;
+  flex: 1;
 }
 
 .brand-logo-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(244, 201, 107, 0.4);
   background: #fff;
@@ -155,7 +165,7 @@ button {
 .brand-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(0.86rem, 1.4vw, 0.98rem);
+  font-size: clamp(0.84rem, 1.3vw, 0.98rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
@@ -164,7 +174,7 @@ button {
 }
 
 .brand-sub {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--mint);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -177,11 +187,11 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .nav-links a {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color 0.2s ease;
@@ -197,6 +207,76 @@ button {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.book-label-short {
+  display: none;
+}
+
+.menu-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.menu-toggle-btn.active,
+.menu-toggle-btn:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: rgba(46, 242, 201, 0.12);
+}
+
+.mobile-nav-drawer {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(8, 13, 25, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(46, 242, 201, 0.3);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item:active {
+  border-color: var(--mint);
+  background: rgba(46, 242, 201, 0.12);
+}
+
+.mobile-nav-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mobile-nav-sub {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
 }
 
 .pill-rating {
@@ -1139,7 +1219,7 @@ button {
    ===================================================== */
 @media (min-width: 1536px) {
   .container,
-  .navbar {
+  .navbar-shell {
     width: min(1320px, 90vw);
   }
   .canvas-mount {
@@ -1153,6 +1233,10 @@ button {
 @media (max-width: 1024px) {
   .nav-links {
     display: none;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
   }
 
   .hero-grid {
@@ -1188,10 +1272,14 @@ button {
     width: calc(100vw - 24px);
   }
 
+  .navbar-shell {
+    width: calc(100vw - 16px);
+  }
+
   .navbar {
-    width: calc(100vw - 20px);
-    padding: 8px 12px;
-    border-radius: 20px;
+    padding: 8px 10px;
+    border-radius: 18px;
+    gap: 8px;
   }
 
   .brand-logo-wrap {
@@ -1201,21 +1289,28 @@ button {
   }
 
   .brand-title {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 
   .brand-sub {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .pill-rating {
     display: none;
   }
 
-  .navbar .btn-primary {
-    padding: 9px 13px;
-    font-size: 0.8rem;
+  .nav-book-btn {
+    padding: 8px 12px;
+    font-size: 0.78rem;
     min-height: 38px;
+    gap: 4px;
+  }
+
+  .menu-toggle-btn {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 0.78rem;
   }
 
   .hero-section {
@@ -1329,6 +1424,30 @@ button {
 
   .dock-hide-mobile {
     display: none;
+  }
+}
+
+/* =====================================================
+   NARROW PHONES (<= 480px)
+   ===================================================== */
+@media (max-width: 480px) {
+  .book-label-full {
+    display: none;
+  }
+  .book-label-short {
+    display: inline;
+  }
+  .menu-btn-label {
+    display: none;
+  }
+  .menu-toggle-btn {
+    width: 38px;
+    padding: 0;
+  }
+  .mobile-nav-drawer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px;
   }
 }
 

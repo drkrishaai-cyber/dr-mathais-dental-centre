@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Mail,
   MapPin,
+  Menu,
   MessageCircle,
   Microscope,
   Phone,
@@ -38,6 +39,7 @@ type TrackFilter = 'all' | 'implants' | 'maxillofacial' | 'aesthetics' | 'family
 export function App() {
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
   const [reviewTag, setReviewTag] = useState<string>('All Stories');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Booking Modal State
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -80,41 +82,90 @@ export function App() {
       <div className="grid-backdrop" aria-hidden="true" />
 
       {/* Sticky Glass Navbar */}
-      <header className="navbar">
-        <a href="#top" className="brand-lockup">
-          <div className="brand-logo-wrap">
-            <img
-              src="/images/clinic-logo.jpg"
-              alt="Dr. Mathai's Dental Centre Emblem"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src =
-                  'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71naXPn1OTV0bclxOZ2Toaklw-kQv-Bpe6OAZOYl8gDOd_oAr6P8CGZQZoQUI9QU7UJBpUlzjCRdz_5POAGs1Ujja9Og8hl-2Tz42rD5AsEUzYt6IZIeftsKu2xebJSpn3dHIZ=s1360-w1360-h1020';
-              }}
-            />
-          </div>
-          <div>
-            <div className="brand-title">Dr. Mathai&apos;s Dental Centre</div>
-            <div className="brand-sub">OMFS • Implants • Aesthetics</div>
-          </div>
-        </a>
-
-        <nav className="nav-links" aria-label="Primary Navigation">
-          <a href="#specialties">Specialties</a>
-          <a href="#doctors">Specialists</a>
-          <a href="#proof">Results &amp; Lab</a>
-          <a href="#triage">Smile Triage</a>
-          <a href="#reviews">506 Reviews</a>
-        </nav>
-
-        <div className="nav-actions">
-          <a href={CLINIC_INFO.links.googleSearch} target="_blank" rel="noreferrer" className="pill-rating">
-            <Star size={14} fill="#f4c96b" /> 4.9★ (506)
+      <header className="navbar-shell">
+        <div className="navbar">
+          <a href="#top" className="brand-lockup" onClick={() => setMobileMenuOpen(false)}>
+            <div className="brand-logo-wrap">
+              <img
+                src="/images/clinic-logo.jpg"
+                alt="Dr. Mathai's Dental Centre Emblem"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src =
+                    'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71naXPn1OTV0bclxOZ2Toaklw-kQv-Bpe6OAZOYl8gDOd_oAr6P8CGZQZoQUI9QU7UJBpUlzjCRdz_5POAGs1Ujja9Og8hl-2Tz42rD5AsEUzYt6IZIeftsKu2xebJSpn3dHIZ=s1360-w1360-h1020';
+                }}
+              />
+            </div>
+            <div className="brand-text-wrap">
+              <div className="brand-title">Dr. Mathai&apos;s Dental Centre</div>
+              <div className="brand-sub">OMFS • Implants • Aesthetics</div>
+            </div>
           </a>
-          <button type="button" className="btn-primary" onClick={() => openBooking()}>
-            Book Consult <ArrowUpRight size={16} />
-          </button>
+
+          <nav className="nav-links" aria-label="Primary Navigation">
+            <a href="#top">Home</a>
+            <a href="#3d-lab">3D Model</a>
+            <a href="#specialties">Services</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#proof">Results</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#visit">Visit</a>
+          </nav>
+
+          <div className="nav-actions">
+            <a href={CLINIC_INFO.links.googleSearch} target="_blank" rel="noreferrer" className="pill-rating">
+              <Star size={14} fill="#f4c96b" /> 4.9★ (506)
+            </a>
+            <button
+              type="button"
+              className="btn-primary nav-book-btn"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openBooking();
+              }}
+            >
+              <span className="book-label-full">Book Consult</span>
+              <span className="book-label-short">Book</span>
+              <ArrowUpRight size={15} />
+            </button>
+            <button
+              type="button"
+              className={`menu-toggle-btn ${mobileMenuOpen ? 'active' : ''}`}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={mobileMenuOpen ? 'Close page navigation' : 'Open page navigation'}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
+              <span className="menu-btn-label">Menu</span>
+            </button>
+          </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav id="mobile-nav-menu" className="mobile-nav-drawer" aria-label="Quick Section Navigation">
+            {[
+              { label: 'Home', href: '#top', sub: 'Overview & Highlights' },
+              { label: '3D Model Lab', href: '#3d-lab', sub: 'Implant • All-on-4 • VSP' },
+              { label: 'Services', href: '#specialties', sub: '14 Clinical Treatments' },
+              { label: 'Doctors', href: '#doctors', sub: 'Surgical & Aesthetic Team' },
+              { label: 'Results & Clinic', href: '#proof', sub: 'Before/After & Sterilization' },
+              { label: 'Smile Triage', href: '#triage', sub: '30-Sec Care Finder' },
+              { label: '506 Reviews', href: '#reviews', sub: '4.9★ Patient Stories' },
+              { label: 'Visit & Hours', href: '#visit', sub: 'Malad West • Link Rd' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-title">{item.label}</span>
+                <span className="mobile-nav-sub">{item.sub}</span>
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* HERO SECTION WITH INTERACTIVE 3D WEBGL LAB */}
@@ -170,7 +221,7 @@ export function App() {
               </div>
             </div>
 
-            <div>
+            <div id="3d-lab" style={{ scrollMarginTop: 96 }}>
               <Dental3DCanvas />
             </div>
           </div>
